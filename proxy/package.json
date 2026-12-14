@@ -1,0 +1,10 @@
+{
+  "description": "Serverless proxy that holds the CoinGecko API key server-side for the TapToken app.",
+  "engines": {
+    "node": ">=20"
+  },
+  "name": "taptoken-proxy",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0"
+}

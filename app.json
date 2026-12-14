@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0B0F",
+        "foregroundImage": "./assets/images/taptoken-icon.png"
+      },
+      "blockedPermissions": ["android.permission.SYSTEM_ALERT_WINDOW"],
+      "package": "com.nvsirx.taptoken",
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
+    },
+    "experiments": {
+      "reactCompiler": true,
+      "typedRoutes": true
+    },
+    "icon": "./assets/images/taptoken-icon.png",
+    "name": "TapToken",
+    "orientation": "portrait",
+    "plugins": [
+      [
+        "expo-dev-client",
+        {
+          "showMenuAtLaunch": false,
+          "skipOnboarding": true
+        }
+      ],
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "android": {
+            "image": "./assets/images/taptoken-splash.png",
+            "imageWidth": 200
+          },
+          "backgroundColor": "#0A0B0F"
+        }
+      ],
+      "expo-status-bar",
+      "expo-font",
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "TapToken reads NFC tags that contain a Solana token address."
+        }
+      ]
+    ],
+    "scheme": "taptoken",
+    "slug": "tap-token",
+    "userInterfaceStyle": "dark",
+    "version": "1.0.0"
+  }
+}
