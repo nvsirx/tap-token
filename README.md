@@ -103,7 +103,8 @@ cd proxy
 vercel deploy
 ```
 
-Then set `EXPO_PUBLIC_PROXY_URL=https://your-proxy.example` in `.env` (local) or as a GitHub Actions repository
+The production proxy is deployed at `https://tap-token-proxy.vercel.app` (health: `/api/health`).
+Set `EXPO_PUBLIC_PROXY_URL=https://tap-token-proxy.vercel.app` in `.env` (local) or as a GitHub Actions repository
 variable (for the release APK), and rebuild. `GET /api/health` on the proxy confirms it is up and whether the
 server-side key is configured (it never returns the key).
 

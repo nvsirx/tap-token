@@ -30,8 +30,9 @@ Built during the Long Tail Hackathon (Seeker Mobile Apps track), 14–15 Decembe
 
 ## Still to do before submission
 
-- Deploy `proxy/` with the CoinGecko key set in the host dashboard; set `EXPO_PUBLIC_PROXY_URL` as a GitHub
-  Actions variable; tag a release so CI publishes the APK with the proxy URL baked in.
+- DONE 14 Dec: proxy deployed at https://tap-token-proxy.vercel.app (key in host env only), health + live BONK
+  token response verified; `EXPO_PUBLIC_PROXY_URL` set as a GitHub Actions variable. Tag a release so CI
+  publishes the APK with the proxy URL baked in.
 - Install the APK on a phone: test demo-tag/paste flow, Solflare connect + sign message, watchlist.
   Physical NFC test needs an NFC phone + tag (Seeker/judges' devices).
 - Record demo video (≤3 min, shows app running + connect-and-sign), add 2–4 screenshots to README,
