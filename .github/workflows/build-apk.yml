@@ -31,10 +31,10 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      # Expo SDK 58 targets compileSdk 37; don't assume the runner image has it.
-      - uses: android-actions/setup-android@v3
-        with:
-          packages: 'platforms;android-37 build-tools;37.0.0'
+      # Use the runner's preinstalled Android SDK; accept licences so Gradle
+      # can auto-download any missing platform/build-tools it needs.
+      - name: Accept Android SDK licences
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses || true
 
       - name: Decode icon/splash assets (stored as base64 text)
         run: node scripts/decode-assets.mjs
