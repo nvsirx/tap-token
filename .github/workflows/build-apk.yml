@@ -1,0 +1,76 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    env:
+      # Public proxy base URL (not a secret). Set as a GitHub Actions
+      # repository variable after deploying proxy/, then re-run/tag so the
+      # APK judges install can reach live CoinGecko data. The CoinGecko
+      # API key itself only ever lives on the proxy server.
+      EXPO_PUBLIC_PROXY_URL: ${{ vars.EXPO_PUBLIC_PROXY_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # Expo SDK 58 targets compileSdk 37; don't assume the runner image has it.
+      - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-37 build-tools;37.0.0'
+
+      - name: Decode icon/splash assets (stored as base64 text)
+        run: node scripts/decode-assets.mjs
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck and test
+        run: |
+          npx tsc --noEmit
+          npm test
+
+      - name: Expo prebuild (Android)
+        run: npx expo prebuild -p android --no-install
+
+      - name: Build release APK
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
+
+      - name: Collect APK
+        run: |
+          mkdir -p dist-apk
+          cp android/app/build/outputs/apk/release/app-release.apk dist-apk/taptoken.apk
+          ls -lh dist-apk/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taptoken-apk
+          path: dist-apk/taptoken.apk
+
+      - name: Attach APK to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" dist-apk/taptoken.apk \
+            --title "TapToken ${GITHUB_REF_NAME}" \
+            --notes "TapToken Android APK. Data by Coingecko API via the TapToken proxy; no API key is embedded in the APK." \
+          || gh release upload "${GITHUB_REF_NAME}" dist-apk/taptoken.apk --clobber
