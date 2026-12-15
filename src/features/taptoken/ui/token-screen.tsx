@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons'
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
-import { Link } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
@@ -35,6 +35,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: str
 
 export function TokenScreen({ address }: { address: string }) {
   const wallet = useMobileWallet()
+  const router = useRouter()
   const [token, setToken] = useState<TokenData | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
@@ -260,11 +261,13 @@ export function TokenScreen({ address }: { address: string }) {
             Connect Wallet
           </WalletUiConnectButton>
         )}
-        <Link asChild href="/tools/wallet-actions">
-          <Pressable accessibilityRole="button" style={styles.secondaryButton}>
-            <Text style={styles.secondaryButtonText}>Wallet actions (sign a message)</Text>
-          </Pressable>
-        </Link>
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => router.push('/tools/wallet-actions' as never)}
+          style={styles.secondaryButton}
+        >
+          <Text style={styles.secondaryButtonText}>Wallet actions (sign a message)</Text>
+        </Pressable>
 
         {nfcAvailable ? (
           <Pressable accessibilityRole="button" onPress={() => void handleWrite()} style={styles.secondaryButton}>

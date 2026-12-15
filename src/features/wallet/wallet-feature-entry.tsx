@@ -1,12 +1,14 @@
 import { useMobileWallet } from '@wallet-ui/react-native-kit'
-import { Link } from 'expo-router'
+import { useRouter } from 'expo-router'
 import { Button } from 'heroui-native/button'
 import { ShellUiPage } from '@/features/shell/ui/shell-ui-page'
+import { ToolsFeatureSignMessage } from '@/features/tools/tools-feature-sign-message'
 import { WalletFeatureConnected } from '@/features/wallet/wallet-feature-connected'
 import { WalletUiConnectButton } from '@/features/wallet/ui/wallet-ui-connect-button'
 
 export function WalletFeatureEntry() {
   const wallet = useMobileWallet()
+  const router = useRouter()
   const { account, connect } = wallet
 
   return (
@@ -18,12 +20,13 @@ export function WalletFeatureEntry() {
           Connect Wallet
         </WalletUiConnectButton>
       )}
-      <Link asChild href="/tools/wallet-actions">
-        <Button variant="outline">Wallet actions (sign a message)</Button>
-      </Link>
-      <Link asChild href="/settings">
-        <Button variant="outline">Settings & cluster</Button>
-      </Link>
+      {account ? <ToolsFeatureSignMessage signMessages={wallet.signMessages} /> : null}
+      <Button onPress={() => router.push('/tools/wallet-actions' as never)} variant="outline">
+        Wallet actions (sign a message)
+      </Button>
+      <Button onPress={() => router.push('/settings' as never)} variant="outline">
+        Settings & cluster
+      </Button>
     </ShellUiPage>
   )
 }
