@@ -15,8 +15,8 @@ Built during the Long Tail Hackathon (Seeker Mobile Apps track), 14–15 Decembe
 
 ## Download the APK
 
-APK: _link to the GitHub Release APK goes here once the first release build is published_
-(`https://github.com/nvsirx/tap-token/releases`).
+**[Download TapToken v1.0.1 APK](https://github.com/nvsirx/tap-token/releases/download/v1.0.1/taptoken.apk)**
+(138 MB, Android. All releases: https://github.com/nvsirx/tap-token/releases)
 
 The release APK is built by GitHub Actions (`.github/workflows/build-apk.yml`): Expo prebuild +
 `gradlew assembleRelease`, so the JavaScript is bundled and the APK installs standalone. It is signed with the
@@ -125,8 +125,11 @@ This repo was pushed through a text-only route that cannot carry binary files, s
 
 ## Screenshots
 
-_2–4 screenshots/GIFs to be added from the installed APK before submission (Home, token risk card, wallet
-connect, watchlist)._
+| Home (honest no-NFC state + demo tag) | Live BONK risk card | Watchlist + wallet actions | Solflare connected |
+| --- | --- | --- | --- |
+| ![Home](docs/screenshots/Screenshot%201.jpg) | ![BONK risk card](docs/screenshots/Screenshot%202.jpg) | ![Token actions](docs/screenshots/Screenshot%203.jpg) | ![Wallet connected](docs/screenshots/Screenshot%204.jpg) |
+
+Screenshots from the installed v1.0.0 APK on a real phone (live CoinGecko data).
 
 ## Honest limits
 
@@ -137,10 +140,10 @@ connect, watchlist)._
 
 ## Submission checklist
 
-- [ ] Public GitHub repo (this repo) + APK on GitHub Release, linked above
+- [x] Public GitHub repo (this repo) + APK on GitHub Release, linked above
 - [ ] Demo video ≤ 3 minutes: app running, demo-tag/paste flow, risk card, wallet connect + sign, watchlist
 - [ ] X post tagging @coingecko_api and @superteam
-- [ ] 2–4 screenshots/GIFs in this README
+- [x] 2–4 screenshots/GIFs in this README
 - [ ] Submission form answers (drafted in `docs/submission-pack.md`)
 
 See `DEVLOG.md` for the build log.
